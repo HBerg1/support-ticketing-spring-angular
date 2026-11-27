@@ -1,0 +1,129 @@
+<section>
+  <div class="row-between">
+    <h2>Tickets</h2>
+    <a routerLink="/tickets/new" class="button-link">Nouveau ticket</a>
+  </div>
+
+  <form class="card filters" [formGroup]="filters" (ngSubmit)="search()">
+    <label>
+      Recherche (titre)
+      <input type="search" formControlName="q" maxlength="100" />
+    </label>
+    <label>
+      Statut
+      <select formControlName="status">
+        <option value="">Tous</option>
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ statusLabels[s] }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Priorité
+      <select formControlName="priority">
+        <option value="">Toutes</option>
+        @for (p of priorities; track p) {
+          <option [value]="p">{{ priorityLabels[p] }}</option>
+        }
+      </select>
+    </label>
+    @if (auth.isStaff()) {
+      <label>
+        Assigné à
+        <select formControlName="assigneeId">
+          <option value="">Tous</option>
+          @for (u of assignees(); track u.id) {
+            <option [value]="u.id">{{ u.displayName }}</option>
+          }
+        </select>
+      </label>
+    }
+    <label>
+      Tri
+      <select formControlName="sort">
+        <option value="createdAt,desc">Plus récents</option>
+        <option value="createdAt,asc">Plus anciens</option>
+        <option value="priority,desc">Priorité décroissante</option>
+        <option value="title,asc">Titre (A → Z)</option>
+      </select>
+    </label>
+    <label>
+      Par page
+      <select formControlName="size">
+        @for (n of pageSizes; track n) {
+          <option [ngValue]="n">{{ n }}</option>
+        }
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit">Filtrer</button>
+      <button type="button" class="secondary" (click)="reset()">Réinitialiser</button>
+    </div>
+  </form>
+
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
+  @if (loading()) {
+    <p class="muted">Chargement…</p>
+  }
+
+  @if (page(); as p) {
+    @if (p.content.length === 0) {
+      <p class="muted" data-testid="empty">Aucun ticket ne correspond.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Titre</th>
+            <th>Statut</th>
+            <th>Priorité</th>
+            <th>Demandeur</th>
+            <th>Assigné</th>
+            <th>Créé le</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of p.content; track t.id) {
+            <tr data-testid="ticket-row">
+              <td>{{ t.id }}</td>
+              <td>
+                <a [routerLink]="['/tickets', t.id]">{{ t.title }}</a>
+              </td>
+              <td>
+                <span class="badge">{{ statusLabels[t.status] }}</span>
+              </td>
+              <td>{{ priorityLabels[t.priority] }}</td>
+              <td>{{ t.requester.displayName }}</td>
+              <td>{{ t.assignee?.displayName ?? '—' }}</td>
+              <td>{{ t.createdAt | date: 'dd/MM/yyyy' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    <nav class="pager" aria-label="Pagination">
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="!hasPrevious()"
+        (click)="goTo(pageIndex() - 1)"
+      >
+        Précédent
+      </button>
+      <span data-testid="page-info">
+        Page {{ p.totalPages === 0 ? 0 : p.page + 1 }} sur {{ p.totalPages }} ({{ p.totalElements }}
+        tickets)
+      </span>
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="!hasNext()"
+        (click)="goTo(pageIndex() + 1)"
+      >
+        Suivant
+      </button>
+    </nav>
+  }
+</section>

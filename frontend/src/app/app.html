@@ -1,0 +1,14 @@
+<header class="topbar">
+  <h1>{{ title() }}</h1>
+  @if (auth.user(); as user) {
+    <nav>
+      <a routerLink="/tickets">Tickets</a>
+      <a routerLink="/tickets/new">Nouveau ticket</a>
+      <span class="who">{{ user.displayName }} ({{ roleLabels[user.role] }})</span>
+      <button type="button" class="secondary" (click)="auth.logout()">Se déconnecter</button>
+    </nav>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>

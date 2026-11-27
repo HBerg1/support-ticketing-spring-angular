@@ -1,0 +1,9 @@
+app:
+  jwt:
+    secret: cle-de-test-uniquement-0123456789-abcdef
+    expires-in: 3600
+  admin:
+    email: admin@test.local
+    password: admin-password-test
+  login-rate-limit:
+    max-attempts: 1000

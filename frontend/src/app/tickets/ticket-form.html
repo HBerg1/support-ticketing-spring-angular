@@ -1,0 +1,45 @@
+<section class="card narrow wide">
+  <h2>{{ isEdit() ? 'Modifier le ticket' : 'Nouveau ticket' }}</h2>
+
+  @if (loadError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  } @else if (locked()) {
+    <p class="error" role="alert" data-testid="locked">
+      Ce ticket n'est plus modifiable : seul un ticket ouvert peut être modifié par son demandeur.
+    </p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        Titre
+        <input type="text" formControlName="title" maxlength="200" />
+      </label>
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <p class="field-error">Le titre est obligatoire (200 caractères maximum).</p>
+      }
+      <label>
+        Description
+        <textarea formControlName="description" rows="6" maxlength="5000"></textarea>
+      </label>
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <p class="field-error">La description est obligatoire (5000 caractères maximum).</p>
+      }
+      @if (canSetPriority()) {
+        <label>
+          Priorité
+          <select formControlName="priority">
+            @for (p of priorities; track p) {
+              <option [value]="p">{{ priorityLabels[p] }}</option>
+            }
+          </select>
+        </label>
+      }
+      @if (error(); as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+      <div class="actions">
+        <button type="submit" [disabled]="saving()">Enregistrer</button>
+        <a [routerLink]="isEdit() ? ['/tickets', id()] : ['/tickets']">Annuler</a>
+      </div>
+    </form>
+  }
+</section>

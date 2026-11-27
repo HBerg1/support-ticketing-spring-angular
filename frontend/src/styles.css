@@ -1,0 +1,161 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1c2530;
+  background: #f4f6f9;
+}
+a {
+  color: #1f5fae;
+}
+.card {
+  background: #fff;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.narrow {
+  max-width: 26rem;
+  margin: 2rem auto;
+}
+form label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.5rem;
+  font: inherit;
+  border: 1px solid #aab4c0;
+  border-radius: 4px;
+}
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: #fff;
+  background: #1f5fae;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button.secondary {
+  margin-top: 0;
+  color: #1c2530;
+  background: #e3e8ee;
+}
+button.danger {
+  background: #b3261e;
+}
+.error,
+.field-error {
+  color: #b3261e;
+  margin: 0.4rem 0 0;
+}
+.field-error {
+  font-size: 0.875rem;
+}
+.muted {
+  color: #5b6776;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+th,
+td {
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #e3e8ee;
+}
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  background: #e3e8ee;
+  border-radius: 999px;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.button-link {
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: #1f5fae;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+}
+.actions {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.pager button {
+  margin-top: 0;
+}
+.meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+.meta dt {
+  font-weight: 600;
+}
+.meta dd {
+  margin: 0;
+}
+.description {
+  white-space: pre-wrap;
+}
+.staff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+.staff-actions select {
+  width: auto;
+}
+.comments {
+  margin-top: 1rem;
+}
+.comment {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e3e8ee;
+}
+.comment p {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+}
+.wide {
+  max-width: 40rem;
+}
+.actions a {
+  align-self: center;
+}

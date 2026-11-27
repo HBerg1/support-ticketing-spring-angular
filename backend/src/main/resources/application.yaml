@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: support-ticketing-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/supportticketing}
+    username: ${DB_USER:supportticketing}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expires-in: ${JWT_EXPIRES_IN:3600}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  login-rate-limit:
+    max-attempts: ${LOGIN_RATE_LIMIT_MAX:10}
+    window-seconds: ${LOGIN_RATE_LIMIT_WINDOW:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

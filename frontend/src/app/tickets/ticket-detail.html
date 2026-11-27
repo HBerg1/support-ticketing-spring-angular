@@ -1,0 +1,112 @@
+<section>
+  <p><a routerLink="/tickets">← Retour à la liste</a></p>
+
+  @if (loadError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  } @else if (ticket(); as t) {
+    <article class="card">
+      <div class="row-between">
+        <h2>#{{ t.id }} — {{ t.title }}</h2>
+        @if (canEdit()) {
+          <a [routerLink]="['/tickets', t.id, 'edit']" class="button-link">Modifier</a>
+        }
+      </div>
+      <p class="muted">
+        Demandeur : {{ t.requester.displayName }} · créé le
+        {{ t.createdAt | date: 'dd/MM/yyyy HH:mm' }} · modifié le
+        {{ t.updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+      </p>
+      <p class="description">{{ t.description }}</p>
+      <dl class="meta">
+        <dt>Statut</dt>
+        <dd data-testid="status">
+          <span class="badge">{{ statusLabels[t.status] }}</span>
+        </dd>
+        <dt>Priorité</dt>
+        <dd data-testid="priority">{{ priorityLabels[t.priority] }}</dd>
+        <dt>Assigné à</dt>
+        <dd data-testid="assignee">{{ t.assignee?.displayName ?? 'Personne' }}</dd>
+      </dl>
+
+      @if (auth.isStaff()) {
+        <div class="staff-actions" data-testid="staff-actions">
+          <div>
+            @for (s of nextStatuses(); track s) {
+              <button type="button" (click)="changeStatus(s)">
+                Passer à « {{ statusLabels[s] }} »
+              </button>
+            }
+          </div>
+          <label>
+            Priorité
+            <select
+              (change)="changePriority($event)"
+              [value]="t.priority"
+              data-testid="priority-select"
+            >
+              @for (p of priorities; track p) {
+                <option [value]="p" [selected]="p === t.priority">{{ priorityLabels[p] }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            Assigner à
+            <select (change)="assignTo($event)" data-testid="assignee-select">
+              <option value="" [selected]="!t.assignee">Personne</option>
+              @for (u of assignees(); track u.id) {
+                <option [value]="u.id" [selected]="u.id === t.assignee?.id">
+                  {{ u.displayName }}
+                </option>
+              }
+            </select>
+          </label>
+          <button type="button" class="secondary" (click)="assignToMe()">M'assigner</button>
+        </div>
+      }
+
+      @if (auth.isAdmin()) {
+        @if (confirmingDelete()) {
+          <p>
+            Supprimer définitivement ce ticket ?
+            <button type="button" class="danger" (click)="confirmDelete()">Confirmer</button>
+            <button type="button" class="secondary" (click)="cancelDelete()">Annuler</button>
+          </p>
+        } @else {
+          <button type="button" class="danger" (click)="askDelete()">Supprimer</button>
+        }
+      }
+
+      @if (actionError(); as message) {
+        <p class="error" role="alert" data-testid="action-error">{{ message }}</p>
+      }
+    </article>
+
+    <section class="card comments">
+      <h3>Commentaires</h3>
+      @for (c of comments(); track c.id) {
+        <div class="comment" data-testid="comment">
+          <strong>{{ c.author.displayName }}</strong>
+          <span class="muted"> · {{ c.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+          <p>{{ c.body }}</p>
+        </div>
+      } @empty {
+        <p class="muted">Aucun commentaire.</p>
+      }
+      <form [formGroup]="commentForm" (ngSubmit)="addComment()" novalidate>
+        <label>
+          Ajouter un commentaire
+          <textarea formControlName="body" rows="3" maxlength="5000"></textarea>
+        </label>
+        @if (commentForm.controls.body.touched && commentForm.controls.body.invalid) {
+          <p class="field-error">Le commentaire est obligatoire (5000 caractères maximum).</p>
+        }
+        @if (commentError(); as message) {
+          <p class="error" role="alert" data-testid="comment-error">{{ message }}</p>
+        }
+        <button type="submit">Commenter</button>
+      </form>
+    </section>
+  } @else {
+    <p class="muted">Chargement…</p>
+  }
+</section>
